@@ -69,7 +69,10 @@ Required on top of EN 16931:
   allowances/charges, 2 decimals (R120); allowance amount = base x % (R040).
 - Country rules apply by seller country: NL (KvK/OIN legal IDs, payment means),
   NO, DK, SE, IT, GR, DE. See hints in the validation output.
-- Type codes 326/384 only between German parties (P0112).
+- Type code 326 is allowed only when both postal countries are Germany. Type 384
+  also permits two parties whose derived Peppol tax countries are Slovakia (P0112).
+  Derivation uses the VAT prefix, falling back to the postal country; the seller
+  uses the tax representative VAT prefix before the postal-country fallback.
 
 Peppol is a network: the XML is sent via a certified access point (AP).
 Belgium uses Peppol for its 2026 B2B mandate; many public sectors (NL, NO,

@@ -611,8 +611,21 @@ def _profile_checks(inv, profile_key, issues):
         both_de = (seller.get("address") or {}).get("country") == "DE" and (buyer.get("address") or {}).get("country") == "DE"
         if len(inv["notes"]) > 1 and not both_de:
             issues.error("notes", "Peppol allows only one document-level note unless seller and buyer are both German; merge them (PEPPOL-EN16931-R002)")
-        if inv["type_code"] in ("326", "384") and not both_de:
-            issues.error("type", "Peppol allows type 326/384 only between German parties; use 380 or a credit note (PEPPOL-EN16931-P0112)")
+        if inv["type_code"] == "326" and not both_de:
+            issues.error("type", "Peppol allows type 326 only between German parties (PEPPOL-EN16931-P0112)")
+        if inv["type_code"] == "384" and not both_de:
+            # P0112 uses postal country for the German exception, but Peppol's
+            # derived tax country for Slovakia. Match the UBL VAT precedence.
+            def vat_prefix(party):
+                return str(party.get("vat_id") or "")[:2].strip().upper()
+
+            rep = inv.get("tax_representative") or {}
+            seller_country = (
+                vat_prefix(seller) or vat_prefix(rep) or (seller.get("address") or {}).get("country")
+            )
+            buyer_country = vat_prefix(buyer) or (buyer.get("address") or {}).get("country")
+            if seller_country != "SK" or buyer_country != "SK":
+                issues.error("type", "Peppol allows type 384 only between two German or two Slovak parties (PEPPOL-EN16931-P0112)")
         if not (inv.get("buyer_reference") or inv.get("order_reference")):
             issues.error("buyer_reference", "Peppol requires buyer_reference (BT-10) or order_reference (BT-13) (PEPPOL-EN16931-R003)")
         for who, party, rule in (("seller", seller, "R020"), ("buyer", buyer, "R010")):

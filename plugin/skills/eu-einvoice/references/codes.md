@@ -61,7 +61,7 @@ Always add the human-readable `reason` too - receivers read text, not codes.
 ## Invoice type codes (UNTDID 1001, BT-3)
 
 380 commercial invoice · 381 credit note · 383 debit note · 384 corrected
-invoice (XRechnung/DE) · 386 prepayment invoice · 389 self-billed invoice ·
+invoice (XRechnung; also Peppol UBL for two German or two Slovak parties) · 386 prepayment invoice · 389 self-billed invoice ·
 261 self-billed credit note · 326 partial invoice · 875/876/877 partial
 construction invoices (DE) · 751 invoice information for accounting purposes.
 Peppol accepts a defined subset; XRechnung allows 326, 380, 384, 389, 381,

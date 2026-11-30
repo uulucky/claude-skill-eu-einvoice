@@ -23,7 +23,7 @@ Amounts may be strings or numbers; strings avoid binary float surprises
 | key | BT | notes |
 |---|---|---|
 | `profile` | – | default profile if `--profile` not given |
-| `type` | BT-3 | `invoice` (380), `credit_note` (381), `corrected` (384, DE only), `prepayment` (386), `self_billed` (389), `partial` (326), or any UNTDID 1001 code |
+| `type` | BT-3 | `invoice` (380), `credit_note` (381), `corrected` (384; XRechnung, or Peppol UBL with two German or two Slovak parties), `prepayment` (386), `self_billed` (389), `partial` (326), or any UNTDID 1001 code |
 | `number` | BT-1 | invoice number, unique per seller |
 | `issue_date` | BT-2 | |
 | `due_date` | BT-9 | required when amount due > 0 unless `payment.terms` given (BR-CO-25) |

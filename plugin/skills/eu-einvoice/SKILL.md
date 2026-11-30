@@ -81,7 +81,8 @@ the receiver's platform decides what it accepts.
 
 Credit notes: `"type": "credit_note"` with **positive** quantities and prices
 (the document type carries the sign) and `preceding_invoices` pointing to the
-original. Corrections (`"type": "corrected"`, code 384) are XRechnung/DE-only.
+original. Corrections (`"type": "corrected"`, code 384) are supported by XRechnung and by
+Peppol UBL between two German or two Slovak parties (P0112).
 
 ## Validating or explaining a file someone else made
 
