@@ -21,8 +21,9 @@ from pathlib import Path
 
 GH = "https://github.com"
 RAW = "https://raw.githubusercontent.com"
+PEPPOL_VERSION = "3.0.22"  # OpenPeppol 2026 October hotfix; tag has no v prefix
 
-# Pinned releases (checked 2026-10). Update procedure: references/maintenance.md
+# Pinned releases (Peppol updated 2026-11). Update procedure: references/maintenance.md
 MANIFEST = {
     "en16931-ubl": {
         "version": "1.3.17",
@@ -55,9 +56,9 @@ MANIFEST = {
         "cache_as": "xrechnung",
     },
     "peppol-ubl": {
-        "version": "3.0.20",
-        "url": f"{RAW}/OpenPEPPOL/peppol-bis-invoice-3/v3.0.20/rules/sch/PEPPOL-EN16931-UBL.sch",
-        "sha256": "5ddf3a2f6633147b20b7805df9902d825af1a984f10014fcee186d4170364b1d",
+        "version": PEPPOL_VERSION,
+        "url": f"{RAW}/OpenPEPPOL/peppol-bis-invoice-3/{PEPPOL_VERSION}/rules/sch/PEPPOL-EN16931-UBL.sch",
+        "sha256": "f637444fab75a6da7e5004f94a6de8e71383ef5658dafe6c68925103b17ea148",
         "schematron": "PEPPOL-EN16931-UBL.sch",
         "xslt": "PEPPOL-EN16931-UBL.xsl",
         "title": "OpenPeppol BIS Billing 3.0 rules (UBL)",
@@ -166,7 +167,7 @@ def check_updates():
     repos = {
         "en16931": ("ConnectingEurope/eInvoicing-EN16931", MANIFEST["en16931-ubl"]["version"]),
         "xrechnung": ("itplr-kosit/xrechnung-schematron", "v2.6.0"),
-        "peppol": ("OpenPEPPOL/peppol-bis-invoice-3", "v3.0.20"),
+        "peppol": ("OpenPEPPOL/peppol-bis-invoice-3", PEPPOL_VERSION),
     }
     out = {}
     for key, (repo, pinned) in repos.items():

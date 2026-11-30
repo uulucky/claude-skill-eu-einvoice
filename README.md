@@ -89,7 +89,7 @@ eu-einvoice render received.xml -o view.pdf
 | Profile | Syntax | Validation layers |
 |---|---|---|
 | `xrechnung-ubl`, `xrechnung-cii` | UBL / CII | XSD, CEN EN 16931 1.3.17, KoSIT XRechnung 3.0.2 (schematron 2.6.0) |
-| `peppol` | UBL | XSD, CEN EN 16931 1.3.17, OpenPeppol BIS Billing 3.0.20 |
+| `peppol` | UBL | XSD, CEN EN 16931 1.3.17, OpenPeppol BIS Billing 3.0.22 (October 2026 hotfix) |
 | `facturx` | CII in PDF/A-3 | PDF container, Factur-X XSD, CEN EN 16931, Factur-X EN 16931 schematron |
 | `en16931-ubl`, `en16931-cii` | UBL / CII | XSD, CEN EN 16931 |
 
@@ -106,6 +106,9 @@ to bump the pins.
 - Six eval cases live in [`evals/`](evals); see [docs/benchmark.md](docs/benchmark.md)
   for with-skill vs. without-skill results. You can run them yourself with
   `claude plugin eval plugin --eval-dir evals`.
+
+The Peppol regression tests exercise the actual checksum-verified UBL rules.
+From the repository root, run `pip install -e .` then `python -m unittest discover -s tests`.
 
 ## Limits
 

@@ -12,7 +12,7 @@
       "name": "eu-einvoice",
       "source": "./plugin",
       "description": "European e-invoices (EN 16931): create, validate, read and convert XRechnung, Peppol BIS 3.0 and ZUGFeRD / Factur-X with the official rule sets.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "keywords": [
         "e-invoice",
